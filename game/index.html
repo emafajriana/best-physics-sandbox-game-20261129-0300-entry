@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Salvage Yard — 9 Demolition Contracts, 24 Tools &amp; Materials, 24 Feats</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a0f2e; font-family: "Trebuchet MS", Verdana, sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .panel { position: fixed; z-index: 5; color: #fff7e6; background: rgba(26, 15, 46, 0.82); border: 1px solid rgba(255, 190, 90, 0.45); border-radius: 10px; backdrop-filter: blur(2px); }
+  #topbar { top: 8px; left: 8px; right: 8px; display: flex; align-items: center; gap: 14px; padding: 7px 12px; font-size: 14px; }
+  #topbar .title { font-weight: bold; font-size: 16px; color: #ffd27a; letter-spacing: 0.4px; white-space: nowrap; }
+  #topbar .stat { white-space: nowrap; }
+  #topbar .stat b { color: #ffd27a; }
+  #topbar button { margin-left: auto; }
+  .panel button { background: #3a2358; color: #ffe9b0; border: 1px solid #ffbe5a; border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .panel button:hover { background: #54347a; }
+  #toolbar { top: 58px; left: 8px; width: 172px; padding: 8px; font-size: 12px; max-height: calc(100% - 130px); overflow-y: auto; }
+  #toolbar h3 { margin: 2px 0 6px; font-size: 12px; color: #ffd27a; letter-spacing: 1px; text-transform: uppercase; }
+  #toolbar .group { margin-bottom: 8px; }
+  #toolbar .tool { display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; background: #241638; color: #fff7e6; border: 1px solid #5a3a7a; border-radius: 6px; padding: 4px 6px; margin: 2px 0; font: inherit; font-size: 12px; cursor: pointer; }
+  #toolbar .tool:hover { border-color: #ffbe5a; }
+  #toolbar .tool.sel { background: #7a4a12; border-color: #ffd27a; }
+  #toolbar .tool.locked { opacity: 0.45; }
+  #toolbar .tool .sw { width: 14px; height: 14px; border-radius: 3px; flex: none; border: 1px solid rgba(255,255,255,0.5); }
+  #toolbar .tool .cost { margin-left: auto; color: #ffd27a; font-size: 11px; }
+  #contract { top: 58px; right: 8px; width: 248px; padding: 10px; font-size: 13px; }
+  #contract h3 { margin: 0 0 4px; font-size: 13px; color: #ffd27a; }
+  #contract .obj { margin: 3px 0; }
+  #contract .obj.done { color: #9be28a; text-decoration: line-through; }
+  #contract .stars { color: #ffd27a; font-size: 16px; letter-spacing: 2px; }
+  #toast { left: 50%; bottom: 48px; transform: translateX(-50%); padding: 8px 16px; font-size: 14px; display: none; }
+  #help { left: 190px; bottom: 8px; padding: 6px 10px; font-size: 12px; color: #e8dcc8; }
+  #help b { color: #ffd27a; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Sunset Salvage Yard: a physics sandbox demolition yard at golden hour"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<div class="panel" id="topbar">
+  <span class="title">🌇 SUNSET SALVAGE YARD</span>
+  <span class="stat">Salvage <b id="stat-salvage">0</b> ₡</span>
+  <span class="stat">Score <b id="stat-score">0</b></span>
+  <span class="stat">Contracts <b id="stat-contracts">0/9</b></span>
+  <span class="stat">Feats <b id="stat-feats">0/24</b></span>
+  <span class="stat">Bodies <b id="stat-bodies">0</b></span>
+  <button id="btn-sandbox">Free Play</button>
+  <button id="btn-contracts">Contracts</button>
+  <button id="btn-reset">Reset Yard</button>
+  <button id="btn-pause">Pause</button>
+</div>
+
+<div class="panel" id="toolbar">
+  <h3>Tools &amp; Materials</h3>
+  <div class="group" id="tools-group"></div>
+  <h3>Spawn</h3>
+  <div class="group" id="spawn-group"></div>
+</div>
+
+<div class="panel" id="contract">
+  <h3 id="contract-title">Free Play</h3>
+  <div id="contract-desc">Build, smash and experiment. Pick a contract to earn salvage.</div>
+  <div id="contract-objs"></div>
+  <div class="stars" id="contract-stars"></div>
+  <div id="contract-list"></div>
+</div>
+
+<div class="panel" id="toast"></div>
+<div class="panel" id="help"><b>Drag</b> grab &amp; throw · <b>Click</b> place / use tool · <b>1–9,0</b> tools · <b>G</b> gravity · <b>W</b> wind gust · <b>Space</b> pause · <b>R</b> reset</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
